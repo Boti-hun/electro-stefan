@@ -1,0 +1,218 @@
+/* ============================
+   HEADER — Sticky glass navigation
+   ============================ */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 64px;
+  background: hsla(220, 20%, 6%, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.headerScrolled {
+  background: hsla(220, 20%, 5%, 0.95);
+  border-bottom-color: var(--border-medium);
+  box-shadow: 0 4px 24px hsla(0, 0%, 0%, 0.35);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+  height: 100%;
+}
+
+/* ---- Logo ---- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--font-size-xl);
+  font-weight: 800;
+  color: var(--accent-primary);
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 18px var(--accent-primary-glow);
+  text-decoration: none;
+  transition: text-shadow var(--transition-base);
+  white-space: nowrap;
+}
+
+.logo:hover {
+  text-shadow: 0 0 28px var(--accent-primary-glow),
+    0 0 56px hsla(210, 100%, 55%, 0.12);
+  color: var(--accent-primary);
+}
+
+.logoIcon {
+  font-size: var(--font-size-2xl);
+  line-height: 1;
+}
+
+/* ---- Desktop nav ---- */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.navLink {
+  position: relative;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  text-decoration: none;
+  padding: var(--space-xs) 0;
+  transition: color var(--transition-fast);
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-primary);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-base);
+}
+
+.navLink:hover {
+  color: var(--text-primary);
+}
+
+.navLink:hover::after {
+  width: 100%;
+}
+
+/* ---- CTA ---- */
+.cta {
+  margin-left: var(--space-md);
+}
+
+/* ---- Hamburger ---- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  gap: 5px;
+  z-index: 1010;
+}
+
+.hamburgerLine {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: var(--radius-full);
+  transition: transform var(--transition-base),
+    opacity var(--transition-fast);
+  transform-origin: center;
+}
+
+/* Animated X */
+.hamburgerOpen .hamburgerLine:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburgerOpen .hamburgerLine:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburgerOpen .hamburgerLine:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---- Mobile overlay ---- */
+.mobileNav {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: hsla(220, 20%, 6%, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--space-3xl) var(--space-xl);
+  gap: var(--space-lg);
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity var(--transition-base),
+    transform var(--transition-base);
+  pointer-events: none;
+}
+
+.mobileNavOpen {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.mobileNavLink {
+  color: var(--text-primary);
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  text-decoration: none;
+  padding: var(--space-md) 0;
+  transition: color var(--transition-fast);
+}
+
+.mobileNavLink:hover {
+  color: var(--accent-primary);
+}
+
+.mobileCta {
+  margin-top: var(--space-lg);
+}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+  }
+
+  .cta {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .mobileNav {
+    display: flex;
+    /* initially hidden via opacity / pointer-events */
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mobileNavOpen {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

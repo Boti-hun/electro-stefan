@@ -1,0 +1,505 @@
+.pageWrapper {
+  min-height: calc(100vh - 64px);
+  padding-top: var(--space-3xl);
+  padding-bottom: var(--space-3xl);
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 var(--space-xl);
+}
+
+.formSubmitRow {
+  padding-top: var(--space-xl);
+  text-align: center;
+}
+
+/* ============================
+   AUTOCOMPLETE DROPDOWN
+   ============================ */
+
+.autocompleteDropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  max-height: 250px;
+  overflow-y: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.autocompleteItem {
+  padding: var(--space-md) var(--space-lg);
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background var(--transition-fast);
+}
+
+.autocompleteItem:last-child {
+  border-bottom: none;
+}
+
+.autocompleteItem:hover {
+  background: var(--bg-card-hover, hsla(210, 100%, 55%, 0.1));
+}
+
+/* ============================
+   PROGRESS BAR
+   ============================ */
+
+.progressBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-3xl);
+  gap: 0;
+}
+
+.progressStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  position: relative;
+  z-index: 1;
+}
+
+.progressCircle {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: all var(--transition-base);
+}
+
+.progressCircleActive {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: white;
+  box-shadow: 0 0 20px var(--accent-primary-glow);
+}
+
+.progressCircleCompleted {
+  background: var(--status-success);
+  border-color: var(--status-success);
+  color: white;
+}
+
+.progressLabel {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--transition-base);
+}
+
+.progressLabelActive {
+  color: var(--accent-primary);
+}
+
+.progressLabelCompleted {
+  color: var(--status-success);
+}
+
+.progressLine {
+  flex: 1;
+  height: 2px;
+  background: var(--border-medium);
+  min-width: 60px;
+  margin: 0 var(--space-sm);
+  margin-bottom: calc(var(--font-size-xs) + var(--space-sm));
+  transition: background var(--transition-base);
+}
+
+.progressLineActive {
+  background: var(--status-success);
+}
+
+/* ============================
+   STEP CONTENT
+   ============================ */
+
+.stepContent {
+  animation: stepFadeIn 0.4s ease-out;
+}
+
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stepTitle {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: var(--space-sm);
+  background: linear-gradient(135deg, var(--text-primary), var(--accent-primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stepSubtitle {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+/* ============================
+   SERVICE GRID
+   ============================ */
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+}
+
+.serviceCard {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 2px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition-base);
+  position: relative;
+  user-select: none;
+}
+
+.serviceCard:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.serviceCardSelected {
+  border-color: var(--accent-primary) !important;
+  box-shadow: var(--shadow-glow);
+  background: var(--accent-primary-subtle);
+}
+
+.serviceIcon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-sm);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--accent-primary-subtle), hsla(210, 100%, 55%, 0.15));
+  border: 1px solid hsla(210, 100%, 55%, 0.15);
+  color: var(--accent-primary);
+  transition: all var(--transition-base);
+}
+
+.serviceCardSelected .serviceIcon {
+  background: linear-gradient(135deg, hsla(210, 100%, 55%, 0.2), hsla(210, 100%, 55%, 0.3));
+  box-shadow: 0 0 16px var(--accent-primary-glow);
+}
+
+.serviceName {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.serviceCheckmark {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all var(--transition-spring);
+}
+
+.serviceCheckmarkVisible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ============================
+   FORM SECTION
+   ============================ */
+
+.formSection {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+}
+
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+/* ============================
+   BUTTON ROW
+   ============================ */
+
+.buttonRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-2xl);
+  gap: var(--space-md);
+}
+
+.buttonRowEnd {
+  justify-content: flex-end;
+}
+
+/* ============================
+   CONFIRMATION
+   ============================ */
+
+.confirmationWrapper {
+  text-align: center;
+  padding: var(--space-2xl) 0;
+}
+
+.checkmarkCircle {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-full);
+  border: 3px solid var(--status-success);
+  margin: 0 auto var(--space-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: checkmarkPop 0.6s var(--transition-spring) both;
+  position: relative;
+}
+
+@keyframes checkmarkPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.checkmarkSvg {
+  width: 48px;
+  height: 48px;
+  stroke: var(--status-success);
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: checkmarkDraw 0.5s 0.4s ease-out forwards;
+}
+
+@keyframes checkmarkDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.confirmTitle {
+  font-size: var(--font-size-3xl);
+  font-weight: 800;
+  margin-bottom: var(--space-md);
+  color: var(--status-success);
+}
+
+.confirmText {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2xl);
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+}
+
+.confirmSummary {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  text-align: left;
+  margin-bottom: var(--space-2xl);
+}
+
+.confirmSummaryTitle {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.confirmSummaryItem {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--font-size-sm);
+}
+
+.confirmSummaryItem:last-child {
+  border-bottom: none;
+}
+
+.confirmSummaryLabel {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.confirmSummaryValue {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: right;
+}
+
+.homeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--accent-primary);
+  font-weight: 600;
+  font-size: var(--font-size-lg);
+  transition: color var(--transition-fast);
+}
+
+.homeLink:hover {
+  color: var(--accent-warm);
+}
+
+/* ============================
+   LOADING SPINNER
+   ============================ */
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top-color: white;
+  border-radius: var(--radius-full);
+  animation: spin 0.6s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+
+@media (max-width: 768px) {
+  .serviceGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .formSection {
+    padding: var(--space-lg);
+  }
+
+  .stepTitle {
+    font-size: var(--font-size-2xl);
+  }
+
+  .progressLabel {
+    font-size: 10px;
+  }
+
+  .progressCircle {
+    width: 34px;
+    height: 34px;
+    font-size: var(--font-size-xs);
+  }
+
+  .progressLine {
+    min-width: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .serviceGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+  }
+
+  .serviceCard {
+    padding: var(--space-md);
+  }
+
+  .serviceIcon {
+    font-size: var(--font-size-2xl);
+  }
+
+  .serviceName {
+    font-size: var(--font-size-xs);
+  }
+
+  .buttonRow {
+    flex-direction: column;
+  }
+}

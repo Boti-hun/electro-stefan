@@ -1,0 +1,93 @@
+[
+  {
+    "id": "1720000000001",
+    "service": "E-Herd / Backrohr-Anschluss",
+    "date": "2026-07-16",
+    "timePreference": "Vormittag (7:00–12:00)",
+    "name": "Maria Schneider",
+    "email": "maria.schneider@gmail.com",
+    "phone": "+43 664 1234567",
+    "address": "Mariahilfer Straße 45, 1060 Wien",
+    "message": "Neuer E-Herd muss angeschlossen werden.",
+    "status": "Storniert",
+    "createdAt": "2026-07-14T08:00:00.000Z"
+  },
+  {
+    "id": "1720000000002",
+    "service": "Störungsdienst / Notdienst",
+    "date": "2026-07-15",
+    "timePreference": "Nachmittag (12:00–17:00)",
+    "name": "Thomas Weber",
+    "email": "t.weber@outlook.at",
+    "phone": "+43 680 9876543",
+    "address": "Taborstraße 22/4, 1020 Wien",
+    "message": "Stromausfall in der Küche seit gestern.",
+    "status": "Storniert",
+    "createdAt": "2026-07-13T14:30:00.000Z"
+  },
+  {
+    "id": "1720000000003",
+    "service": "E-Befund / E-Check",
+    "date": "2026-07-12",
+    "timePreference": "Vormittag (7:00–12:00)",
+    "name": "Anna Gruber",
+    "email": "anna.gruber@gmx.at",
+    "phone": "+43 676 5551234",
+    "address": "Praterstraße 18, 1020 Wien",
+    "message": "",
+    "status": "Abgeschlossen",
+    "createdAt": "2026-07-10T09:15:00.000Z"
+  },
+  {
+    "id": "1784019965600",
+    "service": "E-Herd / Backrohr-Anschluss",
+    "date": "2026-07-14",
+    "timePreference": "Nachmittag (12:00–17:00)",
+    "name": "Ádám Botond",
+    "email": "fápsiohoidhf",
+    "phone": "wdhiwugh2",
+    "address": "Huszt utca 23",
+    "message": "dfgfgd",
+    "status": "Storniert",
+    "createdAt": "2026-07-14T09:06:05.600Z"
+  },
+  {
+    "id": "1784020941963",
+    "service": "Störungsdienst / Notdienst",
+    "date": "1212-11-11",
+    "timePreference": "Vormittag (7:00–12:00)",
+    "name": "1",
+    "email": "1",
+    "phone": "1",
+    "address": "1",
+    "message": "1",
+    "status": "Neu",
+    "createdAt": "2026-07-14T09:22:21.963Z"
+  },
+  {
+    "id": "1784021376891",
+    "service": "Störungsdienst / Notdienst",
+    "date": "202020-02-02",
+    "timePreference": "Nachmittag (12:00–17:00)",
+    "name": "Ádám Botond",
+    "email": "botibtw@gmail.com",
+    "phone": "wdhiwugh2",
+    "address": "Huszt utca 23",
+    "message": "as",
+    "status": "Bestätigt",
+    "createdAt": "2026-07-14T09:29:36.891Z"
+  },
+  {
+    "id": "1784021960254",
+    "service": "E-Herd / Backrohr-Anschluss",
+    "date": "2027-11-11",
+    "timePreference": "Vormittag (7:00–12:00)",
+    "name": "Ádám Botond",
+    "email": "botibtw@gmail.com",
+    "phone": "1",
+    "address": "Karmelitergasse, 1020 Bécs",
+    "message": "",
+    "status": "Neu",
+    "createdAt": "2026-07-14T09:39:20.254Z"
+  }
+]
