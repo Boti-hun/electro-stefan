@@ -208,47 +208,63 @@ export default function Home() {
         <SparkParticle style={{ top: '40%', left: '80%' }} delay={2.2} />
         <SparkParticle style={{ top: '80%', left: '50%' }} delay={4} />
 
-        <div className={styles.heroContent}>
-          <div className={`${styles.trustBadge} animate-fade-in-up`}>
-            <Star size={16} fill="currentColor" />
-            <span>5.0 Sterne · 489 Google Bewertungen</span>
+        <div className={`container ${styles.heroContainer}`}>
+          <div className={styles.heroContent}>
+            <div className={`${styles.trustBadge} animate-fade-in-up`}>
+              <Star size={16} fill="currentColor" />
+              <span>5.0 Sterne · 489 Google Bewertungen</span>
+            </div>
+
+            <h1 className={`${styles.heroHeading} animate-fade-in-up delay-1`}>
+              Ihr Elektro-<span className={styles.heroHighlight}>
+                <Zap className={styles.heroZapIcon} size={48} />
+                Notdienst
+              </span> für Wien und Umgebung
+            </h1>
+
+            <p className={`${styles.heroSubtext} animate-fade-in-up delay-2`}>
+              Kein Auftrag ist mir zu klein, keine Herausforderung zu groß! Fachmann für Elektrotechnik seit 2003.
+            </p>
+
+            <div className={`${styles.heroCtas} animate-fade-in-up delay-3`}>
+              <Link href="/termin" className="btn btn-primary btn-lg">
+                <Zap size={20} />
+                Jetzt Termin buchen
+              </Link>
+              <a href="tel:+436607074822" className="btn btn-secondary btn-lg">
+                <Phone size={20} />
+                Anrufen
+              </a>
+            </div>
+
+            {/* Floating badges beneath CTAs */}
+            <div className={`${styles.heroFeatures} animate-fade-in-up delay-4`}>
+              <div className={styles.heroFeaturePill}>
+                <Clock size={14} />
+                <span>24h Notdienst</span>
+              </div>
+              <div className={styles.heroFeaturePill}>
+                <ShieldCheck size={14} />
+                <span>E-Befund</span>
+              </div>
+              <div className={styles.heroFeaturePill}>
+                <Wrench size={14} />
+                <span>Seit 2003</span>
+              </div>
+            </div>
           </div>
 
-          <h1 className={`${styles.heroHeading} animate-fade-in-up delay-1`}>
-            Ihr Elektro-<span className={styles.heroHighlight}>
-              <Zap className={styles.heroZapIcon} size={48} />
-              Notdienst
-            </span> für Wien und Umgebung
-          </h1>
-
-          <p className={`${styles.heroSubtext} animate-fade-in-up delay-2`}>
-            Kein Auftrag ist mir zu klein, keine Herausforderung zu groß! Fachmann für Elektrotechnik seit 2003.
-          </p>
-
-          <div className={`${styles.heroCtas} animate-fade-in-up delay-3`}>
-            <Link href="/termin" className="btn btn-primary btn-lg">
-              <Zap size={20} />
-              Jetzt Termin buchen
-            </Link>
-            <a href="tel:+436607074822" className="btn btn-secondary btn-lg">
-              <Phone size={20} />
-              Anrufen
-            </a>
-          </div>
-
-          {/* Floating badges beneath CTAs */}
-          <div className={`${styles.heroFeatures} animate-fade-in-up delay-4`}>
-            <div className={styles.heroFeaturePill}>
-              <Clock size={14} />
-              <span>24h Notdienst</span>
-            </div>
-            <div className={styles.heroFeaturePill}>
-              <ShieldCheck size={14} />
-              <span>E-Befund</span>
-            </div>
-            <div className={styles.heroFeaturePill}>
-              <Wrench size={14} />
-              <span>Seit 2003</span>
+          <div className={`${styles.heroImageSide} animate-fade-in-up delay-2`}>
+            <div className={styles.heroImageWrapper}>
+              <Image 
+                src="/hero-image.jpg" 
+                alt="Elektriker Notdienst bei der Arbeit" 
+                width={800} 
+                height={450} 
+                className={styles.heroImage}
+                priority
+              />
+              <div className={styles.heroImageOverlay} />
             </div>
           </div>
         </div>
