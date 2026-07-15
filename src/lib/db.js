@@ -6,19 +6,28 @@ const DATA_DIR = path.join(process.cwd(), 'data');
 const DATA_FILE = path.join(DATA_DIR, 'reservations.json');
 
 /**
- * Helper to check if Vercel KV environment variables are configured.
+ * Helper to get KV configuration, supporting both Vercel KV and Upstash Redis environment variables.
  */
-const isKVEnabled = () => {
-  return !!(process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN);
+const getKVConfig = () => {
+  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  return { url, token };
 };
 
 /**
- * Execute a command against Vercel KV REST API.
+ * Helper to check if Vercel KV / Upstash Redis environment variables are configured.
+ */
+const isKVEnabled = () => {
+  const { url, token } = getKVConfig();
+  return !!(url && token);
+};
+
+/**
+ * Execute a command against Vercel KV / Upstash Redis REST API.
  * @param {Array} command - Upstash command array e.g. ['GET', 'reservations']
  */
 async function executeKVCommand(command) {
-  const url = process.env.KV_REST_API_URL;
-  const token = process.env.KV_REST_API_TOKEN;
+  const { url, token } = getKVConfig();
 
   const response = await fetch(url, {
     method: 'POST',
